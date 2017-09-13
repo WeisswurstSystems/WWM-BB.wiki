@@ -79,7 +79,38 @@ todo
 
 # Meeting-Endpunkte
 
-## Alle Meetings lesen
+## Meeting-Detail
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Liefert die detailierten Daten eines Meetings</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>GET</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>/meetings/{meeting-id}</td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>keine</td>
+  </tr>
+  <tr>
+   <td>Antwort</td>
+   <td><pre>
+//TODO
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>200 - OK</td>
+  </tr>
+ </tbody>
+</table>
 
 # Endpunkt-Template zum einfügen
 
