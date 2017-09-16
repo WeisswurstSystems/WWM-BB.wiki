@@ -112,6 +112,43 @@ todo
  </tbody>
 </table>
 
+## Bestellung als bezahlt markieren
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Markiert die im Body gesendete Bestellung im angesprochenen Meeting als bezahlt</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>`/{meetingId}/do/payOrder`</td>
+  </tr>
+  <tr>
+    <td>Request Body</td>
+    <td><pre>
+{
+  "customer": "...",
+  "payed": true/false,
+  "items": [item1, item2, ... ]
+    </pre></td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Meeting-Ersteller und Meeting-Käufer</td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td><p>200 - OK</p>
+   <p>401 - Unauthorized</p></td>
+  </tr>
+ </tbody>
+</table>
+
 # Endpunkt-Template zum einfügen
 
 ---
