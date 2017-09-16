@@ -93,7 +93,7 @@ todo
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td>/meetings/{meeting-id}</td>
+   <td><pre>/meetings/{meeting-id}</pre></td>
   </tr>
   <tr>
    <td>Sicherheitsregel</td>
@@ -126,7 +126,7 @@ todo
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td>`/{meetingId}/do/payOrder`</td>
+   <td><pre>/{meetingId}/do/payOrder</pre></td>
   </tr>
   <tr>
     <td>Request Body</td>
@@ -135,6 +135,7 @@ todo
   "customer": "...",
   "payed": true/false,
   "items": [item1, item2, ... ]
+}
     </pre></td>
   </tr>
   <tr>
