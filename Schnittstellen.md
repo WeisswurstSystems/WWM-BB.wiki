@@ -112,13 +112,13 @@ todo
  </tbody>
 </table>
 
-## Bestellung als bezahlt markieren
+## "Bezahlt"-Status einer Bestellung wechseln
 
 <table>
  <tbody>
   <tr>
     <td>Beschreibung</td>
-    <td>Markiert die im Body gesendete Bestellung im angesprochenen Meeting als bezahlt</td>
+    <td>Toggled den Bezahlt-Status der Bestellung des Customers, der im Body genannt wird.</td>
   </tr>
   <tr>
    <td>Methode</td>
@@ -132,9 +132,7 @@ todo
     <td>Request Body</td>
     <td><pre>
 {
-  "customer": "...",
-  "payed": true/false,
-  "items": [item1, item2, ... ]
+  "customer": "..." // Mail-Adresse des Customers, der eine Bestellung in diesem Meeting besitzt.
 }
     </pre></td>
   </tr>
