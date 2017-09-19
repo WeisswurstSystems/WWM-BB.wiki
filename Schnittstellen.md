@@ -148,6 +148,39 @@ todo
  </tbody>
 </table>
 
+## Einladen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Über diesen Endpunkt können Kunden eingeladen werden.</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td><pre>/meetings/{meetingId}/do/invite/</pre></td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur Creator</td>
+  </tr>
+  <tr>
+   <td>Anfrage</td>
+   <td><pre>
+{ "userMails": ["asd@asd.de", ...] }
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td><p>200 - OK</p><p>401 - Unauthorized</p></td>
+  </tr>
+ </tbody>
+</table>
+
 # Endpunkt-Template zum einfügen
 
 ---
