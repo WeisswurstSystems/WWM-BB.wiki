@@ -181,6 +181,47 @@ todo
  </tbody>
 </table>
 
+## Benachrichtigen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Erlaubt es dem Ersteller oder Käufer eines Meetings, eine Nachricht an alle Teilnehmer des Meetings zu versenden.
+ Aktuell geschieht dies ausschließlich per Mail.</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td><pre>/meetings/{meetingID}/do/notify</pre></td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur Ersteller und Käufer eines Meetings</td>
+  </tr>
+  <tr>
+   <td>Request Body</td>
+   <td><pre>
+{
+	"topic": "",
+	"shortText": "", // Optional
+	"longText": ""
+}
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+     <p>200 - OK</p>
+     <p>500 - Fehler beim versenden der Mail</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+
 # Endpunkt-Template zum einfügen
 
 ---
