@@ -102,7 +102,27 @@ todo
   <tr>
    <td>Antwort</td>
    <td><pre>
-//TODO
+{
+    "id": "",
+    "place": "",
+    "creator": "",
+    "buyer": "",
+    "date": "0001-01-01T00:00:00Z",
+    "closeDate": "0001-01-01T00:00:00Z",
+    "closed": false,
+    "orders": [
+        {
+            "customer": "",
+            "payed": false,
+            "items": [],
+            "totalPrice": 0,
+            "payLink": ""
+        }
+    ],
+    "offer": [],
+    "totalPrice": 0,
+    "totalItems": null
+}
    </pre></td>
   </tr>
   <tr>
@@ -216,6 +236,7 @@ todo
    <td>Antwort Codes</td>
    <td>
      <p>200 - OK</p>
+     <p>401 - Unauthorized</p>
      <p>500 - Fehler beim versenden der Mail</p>
    </td>
   </tr>
