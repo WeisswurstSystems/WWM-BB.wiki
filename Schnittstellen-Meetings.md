@@ -1,12 +1,12 @@
-# User-Endpunkte
+# Meeting-Endpunkte
 
-## Alle User lesen
+## Alle Meetings
 
 <table>
  <tbody>
   <tr>
     <td>Beschreibung</td>
-    <td></td>
+    <td>Liefert alle Meetings in reduzierter Darstellung</td>
   </tr>
   <tr>
    <td>Methode</td>
@@ -14,70 +14,42 @@
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td>/users/</td>
+   <td>`/meetings/`</td>
   </tr>
   <tr>
    <td>Sicherheitsregel</td>
-   <td>Must be active and logged in</td>
+   <td>keine</td>
   </tr>
   <tr>
    <td>Antwort</td>
    <td><pre>
 [
- {
-  "username": "hans",
-  "usermail": "hans@test.de"
- }, {
-  "username": "test",
-  "usermail": "test@test.de"
- }, ...
+   {
+      "id":"FuzzyButteryPhysignathus",
+      "place":"Arbeitsplatz in Gebäude 5",
+      "date":"2017-01-05T11:00:00Z",
+      "closeDate":"2017-01-04T23:59:59Z",
+      "closed":false
+   },
+   {
+      "id":"SquigglyCuteRoyal",
+      "place":"Innenhof",
+      "date":"2017-01-12T15:00:00Z",
+      "closeDate":"2017-01-12T12:00:00Z",
+      "closed":false
+   },
+   ...
 ]
    </pre></td>
   </tr>
   <tr>
    <td>Antwort Codes</td>
    <td>
-     200 - Users were found<br>
-     401 - Unauthorized
+   <p>200 - OK</p>
    </td>
   </tr>
  </tbody>
 </table>
-
-## Registrieren
-
-<table>
- <tbody>
-  <tr>
-    <td>Beschreibung</td>
-    <td>Erlaubt es einem neuen Nutzer, sich mit einer E-Mail Adresse und einem Passwort zu registrieren.</td>
-  </tr>
-  <tr>
-   <td>Methode</td>
-   <td>POST</td>
-  </tr>
-  <tr>
-   <td>Endpunkt</td>
-   <td>todo</td>
-  </tr>
-  <tr>
-   <td>Sicherheitsregel</td>
-   <td>keine Einschränkung</td>
-  </tr>
-  <tr>
-   <td>Antwort</td>
-   <td><pre>
-todo
-   </pre></td>
-  </tr>
-  <tr>
-   <td>Antwort Codes</td>
-   <td>todo</td>
-  </tr>
- </tbody>
-</table>
-
-# Meeting-Endpunkte
 
 ## Meeting-Detail
 
@@ -128,6 +100,52 @@ todo
   <tr>
    <td>Antwort Codes</td>
    <td>200 - OK</td>
+  </tr>
+ </tbody>
+</table>
+
+## Meeting erstellen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Endpunkt zum erstellen eines neuen Meeting</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td><pre>/meetings/do/createMeeting</pre></td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur registrierte und aktive Nutzer</td>
+  </tr>
+  <tr>
+   <td>Request Body</td>
+   <td><pre>
+"meeting": {
+  "place": "",
+  "buyer": "",
+  "date": "2017-11-25T11:00:00Z",
+  "closeDate": "2017-11-24T23:59:59Z",
+  "closed": false,
+  "offer": [
+    {"name": "Weisswurst", "price": 1.12},
+    {"name": "Brezen", "price": 0.65},
+    ...
+  ]
+},
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+   <p>201 - CREATED</p>
+   </td>
   </tr>
  </tbody>
 </table>
@@ -238,43 +256,6 @@ todo
      <p>200 - OK</p>
      <p>401 - Unauthorized</p>
      <p>500 - Fehler beim versenden der Mail</p>
-   </td>
-  </tr>
- </tbody>
-</table>
-
-# Endpunkt-Template zum einfügen
-
----
-
-## Endpunktname
-
-<table>
- <tbody>
-  <tr>
-    <td>Beschreibung</td>
-    <td></td>
-  </tr>
-  <tr>
-   <td>Methode</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Endpunkt</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Sicherheitsregel</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Antwort</td>
-   <td><pre>
-   </pre></td>
-  </tr>
-  <tr>
-   <td>Antwort Codes</td>
-   <td>
    </td>
   </tr>
  </tbody>
