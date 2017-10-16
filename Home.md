@@ -2,9 +2,10 @@
 
 ## Seiten
 
-- ()[Build and Run]
-- ()[Endpunkte für Meetings]
-- ()[Endpunkte für User]
+
+- [Build and Run](https://github.com/WeisswurstSystems/WWM-BB/wiki/Build-and-Run)
+- [Schnittstellen Meetings](https://github.com/WeisswurstSystems/WWM-BB/wiki/Schnittstellen-Meetings)
+- [Endpunkte für User](https://github.com/WeisswurstSystems/WWM-BB/wiki/Schnittstellen-User)
 
 ## Wiki-Templates
 
