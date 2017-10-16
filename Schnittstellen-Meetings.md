@@ -14,7 +14,7 @@
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td>`/meetings/`</td>
+   <td><pre>/meetings/</pre></td>
   </tr>
   <tr>
    <td>Sicherheitsregel</td>
