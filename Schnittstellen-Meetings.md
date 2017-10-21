@@ -14,7 +14,7 @@
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td><pre>/meetings/</pre></td>
+   <td>/meetings/</td>
   </tr>
   <tr>
    <td>Sicherheitsregel</td>
@@ -65,7 +65,7 @@
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td><pre>/meetings/{meeting-id}</pre></td>
+   <td>/meetings/{meeting-id}/td>
   </tr>
   <tr>
    <td>Sicherheitsregel</td>
@@ -99,8 +99,9 @@
   </tr>
   <tr>
    <td>Antwort Codes</td>
-   <td>200 - OK</td>
-  </tr>
+   <td>
+   <p>200 - OK</p>
+   </td>
  </tbody>
 </table>
 
@@ -118,7 +119,7 @@
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td><pre>/meetings/do/createMeeting</pre></td>
+   <td>/meetings/do/createMeeting</td>
   </tr>
   <tr>
    <td>Sicherheitsregel</td>
@@ -150,6 +151,186 @@
  </tbody>
 </table>
 
+## Meeting schließen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Schließt ein Meeting, sodass keine Bestellungen mehr hinzugefügt oder geändert werden können.</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>/meetings/{meetingId}/do/closeMeeting</td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur Creator</td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+   <p>200 - Meeting wurde geschlossen</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+
+## Produkt hinzufügen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Fügt dem Meeting ein Produkt hinzu, welches Bestellt werden kann.</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>/meetings/{meetingID}/do/putProduct</td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Creator und Buyer</td>
+  </tr>
+  <tr>
+   <td>Request Body</td>
+   <td><pre>
+{
+  "product": {
+    "name": "",
+    "price": 0
+	}
+}
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+   <p>200 - Produkt hinzugefügt</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+
+## Produkt entfernen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Entfernt ein Produkt anhand des Namnes</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>/meetings/{meetingID}/do/removeProduct</td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur Creator und Buyer</td>
+  </tr>
+  <tr>
+   <td>Request Body</td>
+   <td><pre>
+{
+  "productName": ""
+}
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+   <p>200 - Produkt wurde erfolgreich entfernt</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+
+## Buyer setzen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Erlaubt es dem Creator einen Buyer zu ernennen</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>/meetings/{meetingID}/do/setBuyer</td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur Creator</td>
+  </tr>
+  <tr>
+   <td>Request Body</td>
+   <td><pre>
+{
+  "buyer": "hans@test.de"
+}
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+   <p>200 - Buyer wurde gesetzt</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+
+## Veranstatltungsort setzen
+
+<table>
+ <tbody>
+  <tr>
+    <td>Beschreibung</td>
+    <td>Über diesen Endpunkt kann ein Creator oder Buyer den Ort des Meetings setzen.</td>
+  </tr>
+  <tr>
+   <td>Methode</td>
+   <td>POST</td>
+  </tr>
+  <tr>
+   <td>Endpunkt</td>
+   <td>/meetings/{meetingID}/do/setPlace</td>
+  </tr>
+  <tr>
+   <td>Sicherheitsregel</td>
+   <td>Nur Creator und Buyer</td>
+  </tr>
+  <tr>
+   <td>Request Body</td>
+   <td><pre>
+{
+  "place": "",
+}
+   </pre></td>
+  </tr>
+  <tr>
+   <td>Antwort Codes</td>
+   <td>
+    <p>200 - Ort wurde gespoeichert</p>
+   </td>
+  </tr>
+ </tbody>
+</table>
+
 ## "Bezahlt"-Status einer Bestellung wechseln
 
 <table>
@@ -164,7 +345,7 @@
   </tr>
   <tr>
    <td>Endpunkt</td>
-   <td><pre>/{meetingId}/do/payOrder</pre></td>
+   <td>/meetings/{meetingId}/do/payOrder</td>
   </tr>
   <tr>
     <td>Request Body</td>
